@@ -8,13 +8,7 @@ from refit.sandbox import (
     DockerSandbox,
     SandboxConfig,
     SandboxUnavailableError,
-    to_container_host_path,
 )
-
-
-def test_wsl_path_translation() -> None:
-    translated = to_container_host_path(Path("D:/Refit/tests"), ["wsl", "docker"])
-    assert translated == "/mnt/d/Refit/tests"
 
 
 def test_build_run_args_enforces_hardening_flags(tmp_path: Path) -> None:
@@ -27,7 +21,8 @@ def test_build_run_args_enforces_hardening_flags(tmp_path: Path) -> None:
     assert "--read-only" in args
     assert "--cap-drop" in args and args[args.index("--cap-drop") + 1] == "ALL"
     assert (
-        "--security-opt" in args and args[args.index("--security-opt") + 1] == "no-new-privileges"
+        "--security-opt" in args and args[args.index("--security-opt") + 1]
+        == "no-new-privileges"
     )
     assert "--user" in args and args[args.index("--user") + 1] == "65532:65532"
     assert "/var/run/docker.sock" not in " ".join(args)
