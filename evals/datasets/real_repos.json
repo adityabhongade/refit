@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Next-js-Boilerplate",
+    "category": "UI improvement (Website)",
+    "url": "https://github.com/ixartz/Next-js-Boilerplate"
+  },
+  {
+    "name": "MERN-Stack-Ecommerce-App",
+    "category": "Backend optimization (MERN)",
+    "url": "https://github.com/hoangsonww/MERN-Stack-Ecommerce-App"
+  },
+  {
+    "name": "hyperfine",
+    "category": "Performance optimization (Rust)",
+    "url": "https://github.com/sharkdp/hyperfine"
+  },
+  {
+    "name": "lexilux",
+    "category": "LLM inference / client speedup",
+    "url": "https://github.com/lzjever/lexilux"
+  },
+  {
+    "name": "llmentary",
+    "category": "LLM tooling / proxy service (Python)",
+    "url": "https://github.com/barzoj-co/llmentary"
+  }
+]

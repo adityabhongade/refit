@@ -1,0 +1,32 @@
+# Python / uv / test caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets & keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Refit runtime state & cloned target repos
+.refit/
+
+# Internal agent instructions & planning docs (keep public benchmarks tracked)
+AGENTS.md
+docs/*
+!docs/benchmarks/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.log

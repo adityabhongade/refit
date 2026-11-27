@@ -1,0 +1,213 @@
+{
+  "docs": [
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/asyncio.md",
+      "text": "# asyncio.run and Runner\nUse asyncio.run() as the primary entry point instead of manually calling asyncio.get_event_loop().\n\n# TaskGroup structured concurrency\nPrefer asyncio.TaskGroup over asyncio.gather() for structured concurrency and automatic cancellation on failure."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/datetime.md",
+      "text": "# datetime.utcnow deprecation\ndatetime.utcnow() and datetime.utcfromtimestamp() are deprecated. Use datetime.now(datetime.UTC) or datetime.fromtimestamp(ts, tz=datetime.UTC).\n\n# timezone-aware comparisons\nAlways use timezone-aware UTC datetimes with datetime.UTC rather than naive timestamps."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/typing.md",
+      "text": "# PEP 695 type statement\nUse the type Alias = ... statement and def func[T](x: T) -> T: generic syntax instead of TypeVar and TypeAlias.\n\n# Self return type\nUse typing.Self for methods returning an instance of their own class instead of binding a TypeVar.\n\n# Override decorator\nUse @typing.override on subclass methods that override a base class method.\n\n# Built-in generics\nReplace typing.List, typing.Dict, typing.Tuple, and typing.Optional with list, dict, tuple, and X | None."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/pathlib.md",
+      "text": "# Path.walk directory traversal\nUse Path.walk() in pathlib instead of os.walk() for object-oriented directory traversal.\n\n# Path.read_text and write_text\nPrefer Path.read_text(encoding='utf-8') and Path.write_text() over open() for simple whole-file reads."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/tomllib.md",
+      "text": "# tomllib standard library\nUse the built-in tomllib.load() and tomllib.loads() to parse TOML files instead of third-party toml packages."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/shutil.md",
+      "text": "# Removed distutils module\ndistutils was removed in Python 3.12. Migrate distutils.util.strtobool and distutils.spawn.find_executable to shutil.which() and packaging."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/unittest.md",
+      "text": "# Removed unittest aliases\nRemoved unittest aliases assertEquals, assertNotEquals, and assertAlmostEquals; use assertEqual, assertNotEqual, and assertAlmostEqual."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/collections.md",
+      "text": "# collections.abc imports\nImport Callable, Iterable, Mapping, and Sequence from collections.abc rather than collections or typing."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/subprocess.md",
+      "text": "# Safe subprocess invocation\nInvoke subprocess.run with an argument list and check=True; avoid shell=True to prevent command injection."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/functools.md",
+      "text": "# functools.cache decorator\nUse @functools.cache for unbounded memoization instead of @functools.lru_cache(maxsize=None)."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/itertools.md",
+      "text": "# itertools.batched\nUse itertools.batched(iterable, n) to split an iterable into fixed-size tuples instead of manual slicing loops."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/warnings.md",
+      "text": "# warnings.deprecated decorator\nUse @warnings.deprecated('message') from PEP 702 to mark deprecated functions and classes in Python 3.13."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/contextlib.md",
+      "text": "# contextlib.chdir\nUse contextlib.chdir(path) instead of manual os.chdir try/finally blocks for temporary working directory changes."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/dataclasses.md",
+      "text": "# dataclasses.replace and slots\nUse @dataclass(slots=True) for memory efficiency and copy.replace() or dataclasses.replace() for immutable updates."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/packaging.md",
+      "text": "# pyproject.toml PEP 621\nMigrate setup.py metadata and dependencies to [project] in pyproject.toml per PEP 621."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/zoneinfo.md",
+      "text": "# zoneinfo standard timezones\nUse zoneinfo.ZoneInfo instead of third-party pytz for IANA timezone handling."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/enum.md",
+      "text": "# StrEnum for string enums\nUse enum.StrEnum instead of class MyEnum(str, Enum) for string-valued enumerations."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/os.md",
+      "text": "# Removed cgi and imghdr\ncgi and imghdr were removed in Python 3.13 (PEP 594). Use email.message or urllib.parse.parse_qs instead of cgi."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/inspect.md",
+      "text": "# Removed inspect.getargspec\ninspect.getargspec was removed; migrate callers to inspect.signature()."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/configparser.md",
+      "text": "# Removed SafeConfigParser\nconfigparser.SafeConfigParser was removed; use configparser.ConfigParser directly."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/pkgutil.md",
+      "text": "# importlib.resources instead of pkgutil\nReplace deprecated pkgutil.find_loader and pkg_resources with importlib.resources.files() and importlib.metadata."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/re.md",
+      "text": "# re.compile and raw strings\nUse raw strings r'...' for regular expressions to avoid invalid escape sequence SyntaxWarning in Python 3.12+."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/sqlite3.md",
+      "text": "# sqlite3 context manager\nExplicitly close sqlite3.Connection objects or use contextlib.closing; the connection context manager only commits/rolls back transactions."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/logging.md",
+      "text": "# Structured logging with extra\nUse logging.getLogger(__name__) with lazy %-formatting instead of f-strings in log calls."
+    },
+    {
+      "source": "python-docs",
+      "library": "python",
+      "version": "3.13",
+      "locator": "library/importlib.md",
+      "text": "# importlib.metadata entry points\nUse importlib.metadata.entry_points(group=...) instead of pkg_resources.iter_entry_points."
+    }
+  ],
+  "queries": [
+    {"query": "replace asyncio.get_event_loop with asyncio.run", "version": "3.13", "expected_locator": "library/asyncio.md#asyncio-run-and-runner"},
+    {"query": "structured concurrency TaskGroup instead of asyncio.gather", "version": "3.13", "expected_locator": "library/asyncio.md#taskgroup-structured-concurrency"},
+    {"query": "datetime.utcnow deprecated use datetime.now datetime.UTC", "version": "3.13", "expected_locator": "library/datetime.md#datetime-utcnow-deprecation"},
+    {"query": "timezone-aware UTC timestamps instead of naive datetime", "version": "3.13", "expected_locator": "library/datetime.md#timezone-aware-comparisons"},
+    {"query": "PEP 695 type statement generic syntax replacing TypeVar", "version": "3.13", "expected_locator": "library/typing.md#pep-695-type-statement"},
+    {"query": "typing.Self return type for methods returning own class", "version": "3.13", "expected_locator": "library/typing.md#self-return-type"},
+    {"query": "typing.override decorator on subclass methods", "version": "3.13", "expected_locator": "library/typing.md#override-decorator"},
+    {"query": "replace typing.List Dict Tuple Optional with built-in generics", "version": "3.13", "expected_locator": "library/typing.md#built-in-generics"},
+    {"query": "replace os.walk with Path.walk in pathlib", "version": "3.13", "expected_locator": "library/pathlib.md#path-walk-directory-traversal"},
+    {"query": "Path.read_text and Path.write_text instead of open", "version": "3.13", "expected_locator": "library/pathlib.md#path-read-text-and-write-text"},
+    {"query": "parse TOML with standard library tomllib", "version": "3.13", "expected_locator": "library/tomllib.md#tomllib-standard-library"},
+    {"query": "distutils removed in Python 3.12 migrate to shutil.which", "version": "3.13", "expected_locator": "library/shutil.md#removed-distutils-module"},
+    {"query": "unittest assertEquals removed use assertEqual", "version": "3.13", "expected_locator": "library/unittest.md#removed-unittest-aliases"},
+    {"query": "import Callable Iterable Mapping from collections.abc", "version": "3.13", "expected_locator": "library/collections.md#collections-abc-imports"},
+    {"query": "safe subprocess.run argument list without shell=True", "version": "3.13", "expected_locator": "library/subprocess.md#safe-subprocess-invocation"},
+    {"query": "use functools.cache instead of lru_cache maxsize None", "version": "3.13", "expected_locator": "library/functools.md#functools-cache-decorator"},
+    {"query": "split iterable into chunks with itertools.batched", "version": "3.13", "expected_locator": "library/itertools.md#itertools-batched"},
+    {"query": "mark deprecated functions with warnings.deprecated PEP 702", "version": "3.13", "expected_locator": "library/warnings.md#warnings-deprecated-decorator"},
+    {"query": "temporary working directory change with contextlib.chdir", "version": "3.13", "expected_locator": "library/contextlib.md#contextlib-chdir"},
+    {"query": "dataclass slots=True memory efficiency replace", "version": "3.13", "expected_locator": "library/dataclasses.md#dataclasses-replace-and-slots"},
+    {"query": "migrate setup.py to pyproject.toml PEP 621", "version": "3.13", "expected_locator": "library/packaging.md#pyproject-toml-pep-621"},
+    {"query": "replace pytz with zoneinfo.ZoneInfo", "version": "3.13", "expected_locator": "library/zoneinfo.md#zoneinfo-standard-timezones"},
+    {"query": "use enum.StrEnum for string enumerations", "version": "3.13", "expected_locator": "library/enum.md#strenum-for-string-enums"},
+    {"query": "cgi and imghdr removed PEP 594 use urllib.parse.parse_qs", "version": "3.13", "expected_locator": "library/os.md#removed-cgi-and-imghdr"},
+    {"query": "inspect.getargspec removed migrate to inspect.signature", "version": "3.13", "expected_locator": "library/inspect.md#removed-inspect-getargspec"},
+    {"query": "SafeConfigParser removed use ConfigParser", "version": "3.13", "expected_locator": "library/configparser.md#removed-safeconfigparser"},
+    {"query": "replace pkgutil.find_loader with importlib.resources.files", "version": "3.13", "expected_locator": "library/pkgutil.md#importlib-resources-instead-of-pkgutil"},
+    {"query": "invalid escape sequence SyntaxWarning use raw strings in regex", "version": "3.13", "expected_locator": "library/re.md#re-compile-and-raw-strings"},
+    {"query": "sqlite3.Connection closing and transaction context manager", "version": "3.13", "expected_locator": "library/sqlite3.md#sqlite3-context-manager"},
+    {"query": "logging lazy formatting instead of f-strings", "version": "3.13", "expected_locator": "library/logging.md#structured-logging-with-extra"},
+    {"query": "replace pkg_resources.iter_entry_points with importlib.metadata", "version": "3.13", "expected_locator": "library/importlib.md#importlib-metadata-entry-points"},
+    {"query": "datetime.utcfromtimestamp deprecated use datetime.fromtimestamp UTC", "version": "3.13", "expected_locator": "library/datetime.md#datetime-utcnow-deprecation"}
+  ]
+}

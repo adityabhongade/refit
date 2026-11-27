@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.26"]
+build-backend = "hatchling.build"
+
+[project]
+name = "refit"
+version = "0.1.0"
+description = "Agentic codebase modernizer and optimizer for Python repositories."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+dependencies = [
+    "chromadb>=1.0",
+    "fastapi>=0.115",
+    "httpx>=0.28",
+    "langgraph>=0.4",
+    "libcst>=1.5",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "tree-sitter>=0.24",
+    "tree-sitter-javascript>=0.23",
+    "tree-sitter-python>=0.23",
+    "tree-sitter-rust>=0.23",
+    "tree-sitter-typescript>=0.23",
+    "typer>=0.15",
+]
+
+[project.scripts]
+refit = "refit.cli:app"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.14",
+    "pytest>=8.3",
+    "ruff>=0.8",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/refit"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+exclude = [".venv", ".refit", "tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = "src"
+packages = ["refit"]
+warn_unreachable = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["tests/fixtures"]
+addopts = "-m 'not integration and not llm'"
+markers = [
+    "integration: tests requiring Docker",
+    "llm: tests making real LLM API calls",
+]
